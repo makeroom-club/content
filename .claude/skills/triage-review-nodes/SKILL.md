@@ -224,5 +224,9 @@ When genuinely uncertain about non-Reddit, non-Twitter links — content inacces
 - **Reddit and X/Twitter URLs resist automated fetch** — infer content from URL structure and username
 - **The node `name` field is used as the page title** — always update raw-URL names before publishing
 - **Tags are set as a full replacement** — passing `--tags` overwrites all existing tags, not appends
-- **Slugs are not auto-updated when you change the name** — to fix a bad auto-generated slug, pass `--slug new-slug` explicitly (breaks existing URLs, so use sparingly)
+- **Slugs are not auto-updated when you change the name** — always set `--slug` explicitly when creating or fixing a node
+- **Slug convention: short brand/product identifier, not a sentence.** Use the brand name, product name, or domain as the slug — never a tagline or page title. Examples: `thi-ng`, `ghostty`, `nuxt-ui`, `arrow-js`, `eu-tech-sovereignty`. Bad: `open-source-building-blocks-for-computational-design-est-2006`, `arrowjs-the-first-ui-framework-for-the-agentic-era`. Target under 25 characters; never exceed 35.
+- **For GitHub repos:** use just the repo name, not `github-org-repo-full-description`. `loupe` not `github-mysk-research-loupe-a-privacy-focused-ios-app-...`
+- **For articles with no clear brand:** use a 2–3 word topic summary. `schools-reading-instruction`, `eu-tech-sovereignty`, `ad-tech-fascist-tech`
+- **Parallel slug updates race on the credential store** — run `sd node update` calls sequentially (with `&&`) rather than in background jobs (`&`) to avoid credential lock errors
 - **`sd node list` pagination fields may show 0s even with results** — trust the `nodes` array length, not `total_pages`
