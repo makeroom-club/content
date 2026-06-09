@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "storyden-cli": {
+      "source": "storyden/skills",
+      "sourceType": "github",
+      "skillPath": "storyden-cli/SKILL.md",
+      "computedHash": "c2653a34e7d284632d7d4c5ed58361d36302cfb7b77559aaee855e289d7fb087"
+    }
+  }
+}
