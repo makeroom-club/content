@@ -25,7 +25,7 @@ Study the existing content before triaging — the community has a clear taste. 
 - Penderecki's Garden (composer's website), Artiry (global graphic art discovery), cleartxt
 
 **Design > Websites** — sites worth looking at *as design references*: portfolios of notable creatives, product landing pages with strong visual direction, anything that raises the bar for what a website can look like:
-- Marcin Ignac (creative coder portfolio), Raffael Stüken (designer portfolio), Analogue (3D product design), Cult of the North, Opal Electronics, various well-crafted startup landing pages
+- Marcin Ignac (creative coder portfolio), Raffael Stüken (designer portfolio), Analogue (3D product design), Cult of the North, Opal Electronics, Kura Kura Beer (Bali craft beer with striking tropical aesthetics), various well-crafted startup landing pages
 
 **Design > Resources** — inspiration galleries, typography, design systems, and reference tools aimed at designers (not code):
 - Awwwards, Siteinspire, Mobbin (mobile UI/UX), footer.design, component.gallery, Web Interface Guidelines, Design Systems Repo, Departure Mono (typeface), Brand Archive
@@ -95,16 +95,21 @@ Always run `sd node tree` first — the tree evolves as new directories are adde
 
 ### 4. Fetch the page content
 
-Before updating metadata, try to fetch the URL to read the actual content. Use WebFetch (or spawn an agent with browser access for JS-heavy pages). Anti-bot blocks are common — if you're blocked, skip and note it.
+Before updating metadata, try to fetch the URL to read the actual content and assess design quality. Use WebFetch (or spawn an agent with browser access for JS-heavy pages). Anti-bot blocks are common — if you're blocked, skip and note it.
 
 ```
 WebFetch: <url>   # try this first
 # if blocked (403, 402, redirect to login) → skip content, proceed with metadata only
 ```
 
+**When fetching, evaluate:**
+- **Content relevance**: Is this interesting to makers, engineers, or designers?
+- **Design quality** (for websites/landing pages): What visual or design qualities make this worth bookmarking? Look for strong aesthetics, typography, color work, layout sophistication, visual direction, and craft.
+
 **Per-source fetch behaviour:**
 - **GitHub** — usually fetchable; repo description is often already in the node's `description` field
 - **EC/government/news sites** — usually fetchable
+- **Product landing pages and commercial sites** — fetch to evaluate design merit before deciding to keep or delete
 - **Reddit** — frequently blocked; infer from URL path and skip content field
 - **X/Twitter / fixupx.com** — delete the node (see below), don't bother fetching
 - **Paywalled articles** — skip content, note in description that it may be paywalled
@@ -130,8 +135,20 @@ Pass `--markdown` so you can write plain prose; the CLI converts it to HTML befo
 
 If the fetch was blocked and you have no content to write, omit `--content` entirely — an empty content field is better than a placeholder.
 
+**For Design > Websites descriptions**, emphasize visual and design qualities rather than just what the site sells. Focus on:
+- Visual aesthetic and brand direction (e.g., "warm tropical aesthetics", "bold minimalism")
+- Typography and composition choices
+- Color strategy and palette
+- Layout sophistication and user experience design
+- What design principle or craft it demonstrates
+
+Example good description: *"A striking landing page for a craft beer brand in Bali. Combines warm tropical aesthetics with premium craft positioning, featuring bold typography, modular content sections, and seamless product showcase design."*
+
+Example weak description: *"A beer company website."*
+
 **Tagging conventions for makeroom:**
 - Source type: `reddit`, `github`, `article`
+- Design tags: `landing-page`, `portfolio`, `typography`, `branding`, `design`, `e-commerce`, `ux`
 - Tech area: `ios`, `privacy`, `security`, `vue`, `nuxt`, `tailwind`, `frontend`, `open-source`
 - Topic: `eu`, `policy`, `ai`, `culture`, `humor`, `gaming`, `music`
 
@@ -205,10 +222,19 @@ sd node delete <slug>
 Delete when the link is clearly:
 - A joke or meme with no informational value (e.g. a Reddit toilet trivia thread)
 - A personal support request (e.g. "why is this service blocking me?")
-- Off-topic for a makers/engineers/designers audience
 - Spam or low-effort noise
 - **Any X/Twitter or fixupx.com link** — X posts are generally not worth archiving and content is inaccessible to automated fetching
 - **Generic GIF/meme aggregators** (Giphy, Tenor, Klipy, etc.) — not curated resources, just noise
+
+**Commercial sites and product landing pages**: DO NOT DELETE just because they're commercial. **Fetch and evaluate them for design merit.** If the site shows strong visual direction, craft, interesting typography, color work, layout sophistication, or other design qualities that would make a designer want to bookmark it as inspiration, move it to **Design > Websites**. Focus on what makes it interesting from a design perspective, not whether it's selling something. Examples:
+- Strong visual direction and aesthetic coherence
+- Bold or thoughtful typography choices
+- Well-crafted color palette
+- Sophisticated layout and composition
+- Seamless product showcase or user experience design
+- Unique or memorable visual brand
+
+When writing descriptions for design-focused websites, emphasize the visual and craft elements specifically: describe the aesthetics, typography, color approach, layout strategy, and what makes it visually interesting or inspiring.
 
 **Reddit posts**: treat with suspicion. Members sometimes share Reddit links as jokes or one-off curiosities. Always try to fetch the content first. If the fetch is blocked and you can't assess the value, **leave the node in `review` and flag it to the user** — don't guess and publish. If you can fetch it and the content is genuinely interesting to makers/engineers/designers, publish it; otherwise delete.
 
